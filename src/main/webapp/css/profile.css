@@ -1,0 +1,185 @@
+@charset "UTF-8";
+
+
+
+body {
+    background: #eef2f7;
+    color: #34495e;
+    min-height: 100vh;
+    display: grid; /* Changed to grid for perfect centering */
+    place-items: center; /* Centers both horizontally and vertically */
+    padding: 15px;
+}
+
+.content {
+    width: 100%;
+    margin-left:60px;
+    max-width: 420px; /* Slightly reduced for a neater, compact look */
+    padding: 20px; /* Reduced padding for a tighter layout */
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0e6ed;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Ensure internal content is centered */
+}
+
+.title {
+    font-size: 22px; /* Slightly smaller for a cleaner look */
+    font-weight: 600;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 5px;
+}
+
+.profile-header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px; /* Reduced for compactness */
+}
+
+.profile-image {
+    position: relative;
+    width: 90px; /* Slightly smaller for neatness */
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid #3498db;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s ease, transform 0.2s ease;
+}
+
+.profile-image:hover {
+    border-color: #2980b9;
+    transform: scale(1.05);
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(52, 152, 219, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.profile-image:hover .camera-icon {
+    opacity: 1;
+}
+
+.camera-icon i {
+    color: #fff;
+    font-size: 18px; /* Reduced for proportionality */
+}
+
+.profile-info {
+    width: 100%; /* Ensure it takes full width of the container */
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Slightly reduced gap for neatness */
+}
+
+.profile-info div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px; /* Reduced padding for a compact look */
+    background: #f8fafc;
+    border-radius: 6px; /* Smaller radius for a subtler curve */
+    border: 1px solid #e0e6ed;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-info div:hover {
+    background: #eef2f7;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.field {
+    font-weight: 600;
+    color: #3498db;
+    font-size: 12px; /* Slightly smaller for a refined look */
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.value {
+    color: #34495e;
+    font-size: 13px; /* Smaller for neatness */
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .content {
+        max-width: 380px; /* Adjusted for tablets */
+        padding: 18px;
+    }
+
+    .title {
+        font-size: 20px;
+    }
+
+    .profile-image {
+        width: 85px;
+        height: 85px;
+    }
+
+    .profile-info div {
+        padding: 7px 10px;
+    }
+
+    .field {
+        font-size: 11px;
+    }
+
+    .value {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .content {
+        max-width: 90%; /* Use percentage for smaller screens */
+        padding: 15px;
+    }
+
+    .title {
+        font-size: 18px;
+    }
+
+    .profile-image {
+        width: 75px;
+        height: 75px;
+    }
+
+    .profile-info div {
+        flex-direction: column; /* Stack vertically on small screens */
+        text-align: center;
+        padding: 6px 8px;
+    }
+
+    .field {
+        margin-bottom: 4px;
+        font-size: 10px;
+    }
+
+    .value {
+        font-size: 11px;
+    }
+}

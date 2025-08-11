@@ -1,0 +1,200 @@
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #eef2f7;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 15px;
+}
+
+.change-password-form {
+    width: 100%;
+    margin-left:50px;
+    max-width: 400px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0e6ed;
+    transition: transform 0.3s ease;
+}
+
+.change-password-form:hover {
+    transform: translateY(-3px);
+}
+
+.change-password-form h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 5px;
+}
+
+.change-password-form label {
+    display: block;
+    font-weight: 500;
+    color: #34495e;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+}
+
+.change-password-form input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 1px solid #e0e6ed;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #34495e;
+    background: #f8fafc;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.change-password-form input[type="password"]:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+    outline: none;
+}
+
+.change-password-form button {
+    width: 100%;
+    padding: 10px;
+    background: #3498db;
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.change-password-form button:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+.change-password-form button:active {
+    transform: translateY(0);
+}
+
+#alertBox {
+    position: fixed; /* Fixed to the viewport */
+    top: 60px; /* Positioned near the top-right */
+    right: 20px; /* Neatly aligned to the right */
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #fff;
+    max-width: 300px; /* Fixed width for consistency */
+    opacity: 0;
+    transform: translateY(-20px); /* Initial slide-up position */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    z-index: 1000; /* High z-index to stay above everything */
+}
+
+#alertBox.show {
+    opacity: 1;
+    transform: translateY(0); /* Slide down when shown */
+}
+
+#alertBox.success {
+    background: #27ae60; /* Green for success */
+}
+
+#alertBox.error {
+    background: #e74c3c; /* Red for error */
+}
+
+#alertMessage {
+    margin-bottom: 6px;
+    text-align: left; /* Left-aligned for readability */
+    font-weight: 500;
+}
+
+.progress {
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 3s linear;
+}
+
+#alertBox.show .progress {
+    transform: scaleX(1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .change-password-form {
+        max-width: 360px;
+        padding: 20px;
+    }
+
+    .change-password-form h2 {
+        font-size: 20px;
+    }
+
+    .change-password-form label {
+        font-size: 12px;
+    }
+
+    .change-password-form input[type="password"],
+    .change-password-form button {
+        font-size: 13px;
+        padding: 9px 11px;
+    }
+
+    #alertBox {
+        top: 15px; /* Slightly adjusted for tablets */
+        right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .change-password-form {
+        max-width: 90%;
+        padding: 15px;
+    }
+
+    .change-password-form h2 {
+        font-size: 18px;
+    }
+
+    .change-password-form label {
+        font-size: 11px;
+        margin-bottom: 6px;
+    }
+
+    .change-password-form input[type="password"],
+    .change-password-form button {
+        font-size: 12px;
+        padding: 8px 10px;
+        margin-bottom: 12px;
+    }
+
+    #alertBox {
+        top: 10px; /* Closer to top on mobile */
+        right: 10px;
+        padding: 10px 15px;
+        font-size: 12px;
+        max-width: 90%; /* Flexible width on small screens */
+    }
+}
